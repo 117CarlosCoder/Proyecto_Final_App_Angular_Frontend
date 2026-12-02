@@ -16,7 +16,7 @@ import { Notificaciones } from "src/entities/Notificaciones";
 })
 export class UsuarioService {
 
-    readonly API_URL = "http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1";
+    readonly API_URL = "http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1";
 
     constructor(private httpClient: HttpClient) {}
 
@@ -64,38 +64,38 @@ export class UsuarioService {
 
     public crearUsuarioSolicitante(usuario: CrearUsuario){
         const headers = new HttpHeaders(this.getCredenciales());
-        return this.httpClient.post("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/crear-usuario-solicitante", usuario, {observe: 'response', headers});
+        return this.httpClient.post("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/crear-usuario-solicitante", usuario, {observe: 'response', headers});
         
     }
     
 
     public listarNotificaciones(): Observable<Notificaciones[]>{
         const headers = new HttpHeaders(this.getCredenciales());
-        return this.httpClient.get<Notificaciones[]>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/listar-notificaciones", { headers});
+        return this.httpClient.get<Notificaciones[]>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/listar-notificaciones", { headers});
         
     }
     
     public crearUsuarioTelefonos( telefonos:Telefono, username: String){
         const headers = new HttpHeaders(this.getCredenciales());
-        return this.httpClient.post("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/crear-telefonos?username="+username, telefonos, {observe: 'response', headers});
+        return this.httpClient.post("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/crear-telefonos?username="+username, telefonos, {observe: 'response', headers});
         
     }
 
     public actualizarTelefono( telefonos:NumTelefono[]){
         const headers = new HttpHeaders(this.getCredenciales());
-        return this.httpClient.put("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/actualizar-telefonos", telefonos, {observe: 'response',headers});
+        return this.httpClient.put("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/actualizar-telefonos", telefonos, {observe: 'response',headers});
         
     }
 
     public restablecerContraseña(email:String){
         const headers = new HttpHeaders(this.getCredenciales());
-        return this.httpClient.post("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/restablecer-contrasena?email="+email,{body:'', headers});
+        return this.httpClient.post("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/restablecer-contrasena?email="+email,{body:'', headers});
         
     }
 
     public crearUsuarioEmpleador(usuario: CrearUsuario, ){
         const headers = new HttpHeaders(this.getCredenciales());
-        return this.httpClient.post("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/crear-usuario-empleador", usuario, {observe: 'response', headers});
+        return this.httpClient.post("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/user-servlet/crear-usuario-empleador", usuario, {observe: 'response', headers});
         
     }
 
@@ -104,7 +104,7 @@ export class UsuarioService {
         console.log("2 enviado : "  + usuario[1].pdf);
         console.log("3 enviado : "  + usuario[2].pdf);
         const headers = new HttpHeaders(this.getCredenciales());
-        return this.httpClient.post("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/carga-servlet/cargar-pdfs", usuario, {observe: 'response', headers});
+        return this.httpClient.post("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/carga-servlet/cargar-pdfs", usuario, {observe: 'response', headers});
         
     }
 
@@ -116,7 +116,7 @@ export class UsuarioService {
 
     public listarUsuariosPDF(): Observable<HttpResponse<UsuarioT[]>> {
         const headers = new HttpHeaders(this.getCredenciales());
-        return this.httpClient.get<UsuarioT[]>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/carga-servlet", {observe: 'response', headers});
+        return this.httpClient.get<UsuarioT[]>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/carga-servlet", {observe: 'response', headers});
     }
 
     public comprobarUsuario(rol:String){

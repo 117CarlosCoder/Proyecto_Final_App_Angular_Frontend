@@ -27,7 +27,7 @@ import { ActualizarContrasena } from 'src/entities/ActualizarContrasena';
 })
 
 export class EmpleadorService {
-    readonly API_URL = "http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-servlet";
+    readonly API_URL = "http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-servlet";
     headers !: HttpHeaders ;
 
     constructor(private httpClient: HttpClient,
@@ -97,37 +97,37 @@ export class EmpleadorService {
 
     public faseEntrevista(codigo:number) {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/fase-entrevista?codigo="+codigo, {observe: 'response', headers:this.headers});
+        return this.httpClient.get("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/fase-entrevista?codigo="+codigo, {observe: 'response', headers:this.headers});
     }
 
     public faseContratacion(codigo:number) {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/fase-contratacion?codigo="+codigo, {observe: 'response', headers:this.headers});
+        return this.httpClient.get("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/fase-contratacion?codigo="+codigo, {observe: 'response', headers:this.headers});
     }
 
     public listarPostulantes(codigo:number ): Observable<HttpResponse<Postulante[]>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.post<Postulante[]>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/cargar-postulantes?codigo="+codigo,null, {observe: 'response', headers:this.headers});
+        return this.httpClient.post<Postulante[]>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/cargar-postulantes?codigo="+codigo,null, {observe: 'response', headers:this.headers});
     }
 
     public listarPostulante(codigo:number, oferta:number): Observable<HttpResponse<DatosPostulante>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.post<DatosPostulante>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/obtener-postulante?codigo="+codigo+"&oferta="+oferta ,null, {observe: 'response', headers:this.headers});
+        return this.httpClient.post<DatosPostulante>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/obtener-postulante?codigo="+codigo+"&oferta="+oferta ,null, {observe: 'response', headers:this.headers});
     }
 
     public listarPdf(codigo:number) {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-servlet/listar-curriculum?codigo="+codigo,{ responseType: "arraybuffer", observe: 'response', headers:this.headers });
+        return this.httpClient.get("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-servlet/listar-curriculum?codigo="+codigo,{ responseType: "arraybuffer", observe: 'response', headers:this.headers });
     }
 
     public generarEntrevista( datosEntrevista:DatosEntrevista, codigo : number, oferta: number): Observable<HttpResponse<DatosEntrevista>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.post<DatosEntrevista>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/generar-entrevista?codigo="+codigo+"&oferta="+oferta,datosEntrevista, {observe: 'response', headers:this.headers});
+        return this.httpClient.post<DatosEntrevista>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/generar-entrevista?codigo="+codigo+"&oferta="+oferta,datosEntrevista, {observe: 'response', headers:this.headers});
     }
 
     public descargarOfertasCostos() {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-servlet/ofertas-costos", { responseType: 'blob' , observe: 'response', headers:this.headers});
+        return this.httpClient.get("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-servlet/ofertas-costos", { responseType: 'blob' , observe: 'response', headers:this.headers});
     }
 
     public crearTelefonosUsuario(telefonos : TelefonoUsuario[]){
@@ -137,7 +137,7 @@ export class EmpleadorService {
 
     public crearNotificacion(mensaje: String, codigo: number){
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/crear-notificaciones?mensaje="+mensaje+"&codigo="+codigo,{observe: 'response', headers:this.headers});
+        return this.httpClient.get("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/crear-notificaciones?mensaje="+mensaje+"&codigo="+codigo,{observe: 'response', headers:this.headers});
     }
 
     public actualizarUsuario(usuario : CrearUsuario){
@@ -169,27 +169,27 @@ export class EmpleadorService {
 
     public descargarEntrevistaFecha(fecha:String, estado:String) {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-servlet/entrevista-fecha-especifica?fecha="+fecha+"&estado="+estado, { responseType: 'blob' , observe: 'response', headers:this.headers});
+        return this.httpClient.get("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-servlet/entrevista-fecha-especifica?fecha="+fecha+"&estado="+estado, { responseType: 'blob' , observe: 'response', headers:this.headers});
     }
     
     public descargarOfertasFecha(fechaA:String,fechaB:String, estado:String) {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-servlet/ofertas-fecha-estado?fechaA="+fechaA+"&fechaB="+fechaB+"&estado="+estado, { responseType: 'blob',observe: 'response',  headers:this.headers });
+        return this.httpClient.get("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-servlet/ofertas-fecha-estado?fechaA="+fechaA+"&fechaB="+fechaB+"&estado="+estado, { responseType: 'blob',observe: 'response',  headers:this.headers });
     }
 
     public listarEstados(): Observable<HttpResponse<Estados[]>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get<Estados[]>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-changer-servlet/listar-estados", {observe: 'response', headers:this.headers});
+        return this.httpClient.get<Estados[]>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-changer-servlet/listar-estados", {observe: 'response', headers:this.headers});
     }
 
     public listarOfertasCostos(): Observable<HttpResponse<OfertaCostos[]>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get<OfertaCostos[]>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-changer-servlet/ofertas-costos", {observe: 'response', headers:this.headers});
+        return this.httpClient.get<OfertaCostos[]>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-changer-servlet/ofertas-costos", {observe: 'response', headers:this.headers});
     }
 
     public listarEstadosOferta(): Observable<HttpResponse<Estados[]>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get<Estados[]>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-changer-servlet/listar-estados-oferta", {observe: 'response', headers:this.headers});
+        return this.httpClient.get<Estados[]>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-changer-servlet/listar-estados-oferta", {observe: 'response', headers:this.headers});
     }
 
     public listarCategorias(): Observable<HttpResponse<Categoria[]>> {
@@ -199,12 +199,12 @@ export class EmpleadorService {
 
     public listarEntrevistas(codigo : number): Observable<HttpResponse<EntrevistaInfo[]>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get<EntrevistaInfo[]>( "http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/cargar-entrevistas?codigo="+codigo, {observe: 'response', headers:this.headers});
+        return this.httpClient.get<EntrevistaInfo[]>( "http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/cargar-entrevistas?codigo="+codigo, {observe: 'response', headers:this.headers});
     }
 
     public listarEntrevistasContratacion(codigo :number): Observable<HttpResponse<EntrevistaInfo[]>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get<EntrevistaInfo[]>( "http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/cargar-entrevistas-contratacion?codigo="+codigo, {observe: 'response', headers:this.headers});
+        return this.httpClient.get<EntrevistaInfo[]>( "http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/cargar-entrevistas-contratacion?codigo="+codigo, {observe: 'response', headers:this.headers});
     }
 
     public listarModalidades(): Observable<HttpResponse<Modalidad[]>> {
@@ -214,22 +214,22 @@ export class EmpleadorService {
 
     public listarEntrevistaFecha(fecha : String,estado:String): Observable<HttpResponse<EntrevistaFecha[]>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get<EntrevistaFecha[]>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-changer-servlet/listar-fechaEntrevista?fecha=" + fecha+"&estado="+ estado, {observe: 'response', headers:this.headers});
+        return this.httpClient.get<EntrevistaFecha[]>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-changer-servlet/listar-fechaEntrevista?fecha=" + fecha+"&estado="+ estado, {observe: 'response', headers:this.headers});
     }
 
     public listarOfertaFecha(fechaA : String,fechaB : String,estado:String): Observable<HttpResponse<Ofertas[]>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get<Ofertas[]>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-changer-servlet/listar-fecha-Oferta?fechaA=" + fechaA+"&fechaB="+ fechaB+"&estado="+estado, {observe: 'response', headers:this.headers});
+        return this.httpClient.get<Ofertas[]>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-reports-changer-servlet/listar-fecha-Oferta?fechaA=" + fechaA+"&fechaB="+ fechaB+"&estado="+estado, {observe: 'response', headers:this.headers});
     }
 
     public finalizarEntrevista(entrevista : EntrevistaFinal): Observable<HttpResponse<EntrevistaFinal>> {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.put<EntrevistaFinal>("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/finalizar-entrevista",entrevista, {observe: 'response', headers:this.headers});
+        return this.httpClient.put<EntrevistaFinal>("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/finalizar-entrevista",entrevista, {observe: 'response', headers:this.headers});
     }
 
     public contratar(entrevista : EntrevistaFinal) {
         this.headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.put("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/contratar",entrevista, {observe: 'response', headers:this.headers});
+        return this.httpClient.put("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/employer-nomination-servlet/contratar",entrevista, {observe: 'response', headers:this.headers});
     }
 
 

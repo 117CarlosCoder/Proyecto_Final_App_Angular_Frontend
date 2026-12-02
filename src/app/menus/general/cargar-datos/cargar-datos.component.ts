@@ -33,7 +33,7 @@ export class CargarDatosComponent {
       const formData: FormData = new FormData();
       formData.append('file', this.selectedFile);
 
-      this.httpClient.post('http://localhost:8080/Proyecto_Final_Servlet_war/v1/carga-servlet/cargar-json', formData)
+      this.httpClient.post('http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/carga-servlet/cargar-json', formData)
         .subscribe({
         next:(response : any) => {
           console.log('Archivo subido con éxito', response);

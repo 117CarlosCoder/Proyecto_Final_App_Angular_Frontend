@@ -17,7 +17,7 @@ import { Ubicacion } from "src/entities/Ubicacion";
 
 export class InvitadoService {
     
-    readonly API_URL = "http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/guest-servlet";
+    readonly API_URL = "http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/guest-servlet";
 
     constructor(private httpClient: HttpClient) {
     }

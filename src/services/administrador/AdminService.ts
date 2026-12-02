@@ -22,9 +22,9 @@ import { ActualizarContrasena } from 'src/entities/ActualizarContrasena';
 })
 
 export class AdminService {
-    readonly API_URL = "http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/admin-servlet";
-    readonly API_URL_REPORTS = "http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/admin-report-changer-servlet";
-    readonly API_URL_REPORTS_PDF = "http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/admin-reports-servlet/";
+    readonly API_URL = "http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/admin-servlet";
+    readonly API_URL_REPORTS = "http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/admin-report-changer-servlet";
+    readonly API_URL_REPORTS_PDF = "http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/admin-reports-servlet/";
     headers : HttpHeaders = new HttpHeaders(this.usuarioService.getCredenciales());
 
     constructor(private httpClient: HttpClient,
@@ -54,7 +54,7 @@ export class AdminService {
 
     public listarPdf(codigo:number) {
         const headers = new HttpHeaders(this.usuarioService.getCredenciales());
-        return this.httpClient.get("http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/admin-servlet/listar-curriculum?codigo="+codigo,{ responseType: "arraybuffer", observe: 'response', headers:headers });
+        return this.httpClient.get("http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/admin-servlet/listar-curriculum?codigo="+codigo,{ responseType: "arraybuffer", observe: 'response', headers:headers });
     }
 
     public listarTelefonos(codigo:number): Observable<HttpResponse<NumTelefono[]>> {

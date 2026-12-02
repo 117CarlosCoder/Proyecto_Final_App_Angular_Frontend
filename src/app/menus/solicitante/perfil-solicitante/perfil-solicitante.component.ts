@@ -350,7 +350,7 @@ async subirArchivo(event: any, template: TemplateRef<any>) {
   console.log('post')
 
   const headers = new HttpHeaders(this.usuarioService.getCredenciales());
-  this.http.post('http://localhost:8080/Proyecto_Final_Servlet_war_exploded/v1/applicant-curriculum/actualizar-pdf', blob,{observe: 'response', headers}).subscribe({
+  this.http.post('http://localhost:8085/Proyecto_Final_Servlet_war_exploded/v1/applicant-curriculum/actualizar-pdf', blob,{observe: 'response', headers}).subscribe({
     next: (data:any) => {
       console.log("se envio");
       location.reload();
